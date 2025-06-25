@@ -1,6 +1,6 @@
 <html>
 <body>
-<h1>✅ Documentação do Script de Backup MySQL/MariaDB</h1>
+<h1>✅ Documentação do Script de Backup MySQL/MariaDB - MS Windows</h1>
 <p>Este script é uma solução robusta para automação de backup, verificação de integridade e gerenciamento de backups de bancos de dados MySQL/MariaDB, com foco em segurança, logs e flexibilidade.</p>
 <h2><strong>1. Funcionalidades principais</strong></h2>
 <h3>✅ Backup</h3>
@@ -73,30 +73,31 @@
 <p>Checa dependências obrigatórias:</p>
 <ul>
 <li>
-<p><code inline="">mysql</code></p>
+<p><code inline="">mysql.exe</code></p>
 </li>
 <li>
-<p><code inline="">mysqldump</code></p>
+<p><code inline="">mysqldump.exe</code></p>
 </li>
 <li>
-<p><code inline="">mysqladmin</code></p>
+<p><code inline="">mysqladmin.exe</code></p>
 </li>
 <li>
-<p><code inline="">sha256sum</code></p>
+<p><code inline="">git.exe</code></p>
 </li>
 <li>
-<p><code inline="">tar</code></p>
+<p><code inline="">tar.exe</code></p>
 </li>
 <li>
-<p><code inline="">bzip2</code></p>
+<p><code inline="">bzip2.exe</code></p>
 </li>
 </ul>
+<p>💡 Dica: Para funcionamento do <strong>bzip2</strong> pode ser necessário instalar o Git for Windows. Acesse o site <a href="https://gitforwindows.org" target="_blank">Git para Windows</a>.</p>
 </li>
 <li>
 <p>Verifica a existência e permissões de escrita do diretório <strong>padrão de destino</strong>.</p>
 </li>
 <li>
-<p>Verifica ou cria automaticamente a conta <code inline="">SGBD_USERNAME</code> com as permissões adequadas:</p>
+<p>Verifica ou cria automaticamente a conta <code inline="">SGBDUsername</code> com as permissões adequadas:</p>
 <ul>
 <li>
 <p><code inline="">SELECT, LOCK TABLES, SHOW VIEW, EVENT, TRIGGER, ALTER ROUTINE, EXECUTE</code></p>
@@ -104,10 +105,10 @@
 </ul>
 </li>
 <li>
-<p>Utiliza <code inline="">.my.cnf</code> <strong>temporário</strong> para armazenar credenciais, evitando exposição em linha de comando.</p>
+<p>Utiliza <code inline="">.my.cnf.tmp</code> <strong>temporário</strong> para armazenar credenciais, evitando exposição em linha de comando.</p>
 </li>
 <li>
-<p>Garante a remoção segura do <code inline="">.my.cnf</code> após o uso.</p>
+<p>Garante a remoção segura do <code inline="">.my.cnf.tmp</code> após o uso.</p>
 </li>
 </ul>
 <hr>
@@ -155,7 +156,7 @@ Opção | Descrição
 -c, --compress | Compacta o backup em .tar.bz2
 -r, --remove <dias> | Remove backups com mais de N dias
 -v, --verify | Verifica integridade de um backup
--C, --check | Checa pré-requisitos
+-k, --check | Checa pré-requisitos
 -i, --info | Coleta informações do MySQL/MariaDB
 -l, --log | Habilita log em arquivo
 -h, --help | Exibe ajuda
@@ -166,36 +167,42 @@ Opção | Descrição
 <h3>✅ Estrutura</h3>
 <ul>
 <li>
-<p>Variáveis configuráveis: <code inline="">SGBD_HOST</code>, <code inline="">SGBD_PORT</code>, <code inline="">SGBD_USERNAME</code>, <code inline="">SGBD_USER_PWD</code>, <code inline="">DEFAULT_DESTINO</code>.</p>
+<p>Variáveis principais configuráveis: <code inline="">MySQLBinPath</code>, <code inline="">SGBDHost</code>, <code inline="">SGBDPort</code>, <code inline="">SGBDUsername</code>, <code inline="">SGBDPassword</code>, <code inline="">DefaultBackupDir</code>.</p>
 </li>
 <li>
 <p>Funções:</p>
 <ul>
 <li>
-<p><code inline="">executar_backup</code></p>
+<p><code inline="">Backup-AllDatabases</code></p>
 </li>
 <li>
-<p><code inline="">executar_backup_tabela</code></p>
+<p><code inline="">Backup-Database</code></p>
 </li>
 <li>
-<p><code inline="">verificar_integridade_backup</code></p>
+<p><code inline="">Backup-Table</code></p>
 </li>
 <li>
-<p><code inline="">excluir_backups_antigos</code></p>
+<p><code inline="">Delete-OldBackups</code></p>
 </li>
 <li>
-<p><code inline="">check_mysql_info</code></p>
+<p><code inline="">Verify-BackupIntegrity</code></p>
 </li>
 <li>
-<p><code inline="">verificar_pre_requisitos</code></p>
+<p><code inline="">Check-MySQLInfo</code></p>
 </li>
 <li>
-<p><code inline="">gerenciar_mycnf</code> e <code inline="">remover_mycnf</code> para segurança</p>
+<p><code inline="">Check-Prerequisites</code></p>
+</li>
+<li>
+<p><code inline="">Create-MyCnf</code> e <code inline="">Remove-MyCnf</code> para segurança</p>
+</li>
+<li>
+<p><code inline="">Rotate-LogFile</code> para rotação de logs</p>
 </li>
 </ul>
 </li>
 <li>
-<p>Utiliza <code inline="">log_info</code>, <code inline="">log_success</code>, <code inline="">log_warn</code>, <code inline="">log_error</code> para logs coloridos.</p>
+<p>Utiliza <code inline="">Write-LogInfo</code>, <code inline="">Write-LogSuccess</code>, <code inline="">Write-LogError</code>, <code inline="">Write-LogWarn</code> para logs coloridos.</p>
 </li>
 <li>
 <p>Parsing de argumentos e menu interativo.</p>

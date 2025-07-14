@@ -18,7 +18,7 @@
 <p>Gera automaticamente <strong>checksum SHA256</strong> para cada dump.</p>
 </li>
 <li>
-<p>Opcionalmente <strong>compacta</strong> o backup em <code inline="">.tar.bz2</code>.</p>
+<p>Opcionalmente <strong>compacta</strong> o backup em <code inline="">.tar.zst</code>.</p>
 </li>
 </ul>
 <h3>✅ Verificação de integridade</h3>
@@ -82,16 +82,13 @@
 <p><code inline="">mysqladmin.exe</code></p>
 </li>
 <li>
-<p><code inline="">git.exe</code></p>
-</li>
-<li>
 <p><code inline="">tar.exe</code></p>
 </li>
 <li>
-<p><code inline="">bzip2.exe</code></p>
+<p><code inline="">zstd.exe</code></p>
 </li>
 </ul>
-<p>💡 Dica: Para funcionamento do <strong>bzip2</strong> pode ser necessário instalar o Git for Windows. Acesse o site <a href="https://gitforwindows.org" target="_blank">Git para Windows</a>.</p>
+<p>💡 Dica: Para funcionamento do algoritmo de compactação <strong>zstd (Zstandard)</strong> será necessário baixar e instalar a versão para Windows. Acesse o site <a href="https://github.com/facebook/zstd" target="_blank">Projeto Zstandard</a>.</p>
 </li>
 <li>
 <p>Verifica a existência e permissões de escrita do diretório <strong>padrão de destino</strong>.</p>
@@ -153,7 +150,7 @@ Opção | Descrição
 -d, --database <nome> | Backup de banco específico
 -t, --table <tabela> | Backup de tabela específica (requer -d)
 -o, --output <diretório> | Define diretório de destino
--c, --compress | Compacta o backup em .tar.bz2
+-c, --compress | Compacta o backup em .tar.zst
 -r, --remove <dias> | Remove backups com mais de N dias
 -v, --verify | Verifica integridade de um backup
 -k, --check | Checa pré-requisitos
